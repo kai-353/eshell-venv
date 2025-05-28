@@ -12,7 +12,11 @@
 
 (require 'vc-git)
 (require 'eshell)
+(require 'em-dirs)
+(require 'esh-mode)
 (require 'cl-lib)
+(require 'tramp)
+
 
 (defvar python-shell-virtualenv-root nil
   "Variable to store the path to a Python virtual environment.")
@@ -36,7 +40,8 @@ environment.")
 
 (defun eshell/activate-venv (&optional venv)
   "Activate a Python virtual environment in Eshell.
-Optionally pass the venv root `venv', otherwise find using `eshell-venv--find-venv'."
+Optionally pass the venv root `venv', otherwise find using
+`eshell-venv--find-venv'."
   (interactive)
   (if-let ((venv (or venv (eshell-venv--find-venv default-directory))))
       (if python-shell-virtualenv-root
