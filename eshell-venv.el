@@ -27,7 +27,7 @@ environment.")
 
 (defun eshell-venv--remove-from-PATH (dir)
   "Safely remove `dir' from the current Eshell PATH."
-  (let ((current-path (eshell-get-path t))) ;; TODO should this be t or nil?
+  (let ((current-path (eshell-get-path t))) 
     (when (member dir current-path)
       (eshell-set-path (cl-remove dir current-path)))))
 
