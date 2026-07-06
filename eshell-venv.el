@@ -35,7 +35,7 @@ environment.")
   "Setup the variables required for using virtual environment `venv' in Eshell."
   (setq-local python-shell-virtualenv-root venv
 	      python-shell-virtualenv-bin (expand-file-name "bin" venv))
-  (eshell-set-path (cons (tramp-file-local-name python-shell-virtualenv-bin) (eshell-get-path t)))
+  (eshell-set-path (cons (file-local-name python-shell-virtualenv-bin) (eshell-get-path t)))
   (eshell-reset))
 
 (defun eshell/activate-venv (&optional venv)
@@ -61,7 +61,7 @@ Optionally pass the venv root `venv', otherwise find using
   (interactive)
   (if python-shell-virtualenv-root
       (progn
-	(eshell-venv--remove-from-PATH (tramp-file-local-name python-shell-virtualenv-bin))
+	(eshell-venv--remove-from-PATH (file-local-name python-shell-virtualenv-bin))
 	(message "Deactivated venv %s" python-shell-virtualenv-root)
 	(setq-local python-shell-virtualenv-root nil
 		    python-shell-virtualenv-bin nil))
